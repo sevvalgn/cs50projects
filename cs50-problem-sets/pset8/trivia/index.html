@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            document.addEventListener('DOMContentLoaded', function() {
+                let button1 = document.querySelector('#button1');
+                let feedback = document.querySelector('#p1');
+                let buttonAll = document.querySelectorAll('button');
+                button1.addEventListener('click', function() {
+                    for (button of buttonAll){
+                        button.style.backgroundColor = '#d9edff';
+                    }
+                    button1.style.backgroundColor = 'red';
+                    feedback.innerHTML = `Incoorect`;
+            });
+                let button2 = document.querySelector('#button2');
+                button2.addEventListener('click', function(){
+                    for (button of buttonAll){
+                        button.style.backgroundColor = '#d9edff';
+                    }
+                    button2.style.backgroundColor = 'red';
+                    feedback.innerHTML = `Incorrect`;
+                })
+                let button3 = document.querySelector('#button3');
+                button3.addEventListener('click', function() {
+                    for (button of buttonAll){
+                        button.style.backgroundColor = '#d9edff';
+                    }
+                    button3.style.backgroundColor = 'green';
+                    feedback.innerHTML = `Correct`;
+                })
+
+                let answer = document.querySelector('#answer');
+                let feedback2 = document.querySelector('#p2');
+                let button4 = document.querySelector('#button4');
+                button4.addEventListener('click', function() {
+                if (answer.value.trim().toLowerCase() == 'finland')
+                {
+                    feedback2.innerHTML = `Correct`;
+                }
+                else
+                {
+                    feedback2.innerHTML = `Incorrect`;
+                }
+            });
+        })
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                 <h3>What is the approximate ratio of people to sheep on New Zealand?</h3>
+                <button id="button1">6 people per 1 sheep</button>
+                <button id="button2">1 person per 1 sheep</button>
+                 <button id="button3">1 person per 6 sheep</button>
+                 <p id="p1"></p>
+
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                    <h3>What is the happiest country in the world?</h3>
+                    <input type="text" id="answer" placeholder="Your answer">
+                    <button id="button4">Send</button>
+                     <p id="p2"></p>
+            </div>
+        </div>
+    </body>
+</html>

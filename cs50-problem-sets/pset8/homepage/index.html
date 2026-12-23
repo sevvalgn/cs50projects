@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>MySpace</title>
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+
+          let cells = document.querySelectorAll('.saved-cell');
+
+          for (let i = 0; i < cells.length; i++) {
+
+          if (localStorage.getItem('cell' + i) !== null) {
+              cells[i].value = localStorage.getItem('cell' + i);
+          }
+
+          cells[i].addEventListener('input', function() {
+              localStorage.setItem('cell' + i, cells[i].value);
+          });
+        }
+          let notes = document.querySelectorAll('.notes');
+          for(let i = 0; i < notes.length; i++) {
+            if(localStorage.getItem('note' + i) !== null) {
+              notes[i].value = localStorage.getItem('note' + i);
+            }
+            notes[i].addEventListener('input', function() {
+              localStorage.setItem('note' + i, notes[i].value);
+            });
+          }
+
+});
+        </script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Navbar</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">MySpace</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="links.html">MyLinks</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  MyDay
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="todo.html">To-Do</a></li>
+                  <li><a class="dropdown-item" href="calendar.html">Calendar</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">My-AI</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <h1 class="welcome"><strong>Welcome to MySpace!</strong></h1>
+      <hr>
+      <h3>My progress</h3>
+      <table class="table">
+        <thead>
+          <th> </th>
+          <th> My goals </th>
+          <th> My achievements </th>
+        </thead>
+        <tr>
+          <th><input class="saved-cell" type="text" value="Exam Preparation"></th>
+          <td><input class="saved-cell" type="text" value="4 hours"></td>
+          <td><input class="saved-cell" type="text" value="3 hours"></td>
+        </tr>
+        <tr>
+          <th><input class="saved-cell" type="text" value="Solved questions"></th>
+          <td><input class="saved-cell" type="number" value="20"></td>
+          <td><input class="saved-cell" type="number" value="25"></td>
+        </tr>
+        <tr>
+          <th><input class="saved-cell" type="text" value="Language studying"></th>
+          <td><input class="saved-cell" type="text" value="1 hour"></td>
+          <td><input class="saved-cell" type="text" value="1 hour"></td>
+        </tr>
+        <tr>
+          <th><input class="saved-cell" type="text" value="Cs50 studying"></th>
+          <td><input class="saved-cell" type="text" value="1 hour"></td>
+          <td><input class="saved-cell" type="text" value="1 hour"></td>
+        </tr>
+      </table>
+      <hr>
+      <h3> My Notes!</h3>
+      <textarea class="notes" placeholder="Do not forget.."></textarea>
+      <textarea class="notes" placeholder="My note for today.."></textarea>
+      <textarea class="notes" placeholder="My note for tomorrow.."></textarea>
+      <textarea class="notes" placeholder="Today I felt.."></textarea>
+    </body>
+</html>

@@ -1,0 +1,7 @@
+HTML Tags that I used:
+<h1>, <h3>, <h5>, <table>, <th>, <tr>, <td>, <textarea>, <input> <a>, <button>, <ul>, <li>, <div>
+
+CSS properties that I used:
+text-align, margin-left, width, font-size, display, gap, border,gap, padding
+
+I used bootstrap for navigator operators and javascript for (in general) store the inputs at the local memory and detect the dates.
