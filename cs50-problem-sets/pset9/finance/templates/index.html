@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <div class="table" style="margin: 20px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Stocks owned</th>
+                    <th>Shares</th>
+                    <th>Current price per stock</th>
+                    <th>Total value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(stocks|length)%}
+                    <tr>
+                        <td> {{ stocks[i] }} </td>
+                        <td> {{ shares[i] }}</td>
+                        <td> {{ currentprice[i] | usd}}</td>
+                        <td> {{ totalValue[i] | usd}}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="summary">
+        <h4> Current Balance: {{ balance | usd }}</h4>
+        <h4>Total assets: {{ assets | usd }} </h4>
+    </div>
+{% endblock %}
