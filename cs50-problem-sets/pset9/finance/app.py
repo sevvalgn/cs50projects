@@ -88,7 +88,7 @@ def buy():
 @login_required
 def history():
     """Show history of transactions"""
-    purchase_history = db.execute("SELECT * FROM history")
+    purchase_history = db.execute("SELECT * FROM history WHERE user_id = ?", session["user_id"])
     return render_template("history.html",histories=purchase_history)
 
 
@@ -206,6 +206,9 @@ def sell():
             return apology("insufficient share")
 
         db.execute("UPDATE shares SET share = share - ? WHERE symbol = ? AND owner_id = ?", share, symbol, user_id)
+        json = lookup(symbol)
+        current_price = json["price"]
+        db.execute("UPDATE users SET cash = cash + ? WHERE id = ?", (share * current_price), session["user_id"])
         if db.execute("SELECT share FROM shares WHERE symbol = ? AND owner_id = ?", symbol, user_id)[0]["share"] == 0:
             db.execute("DELETE FROM shares WHERE owner_id = ? AND symbol = ?", user_id, symbol)
     db.execute("INSERT INTO history(user_id, symbol, transaction_type, purchase_amount, shares, date_time) VALUES(?, ?, ?, ?, ?, CURRENT_TIMESTAMP)",
