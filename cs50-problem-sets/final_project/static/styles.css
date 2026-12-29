@@ -1,0 +1,246 @@
+:root {
+    --background: #080b12;
+    --surface: #111827;
+    --surface-hover: #1a2537;
+    --navy: #142d50;
+    --blue: #3182ce;
+    --green: #22c55e;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+    --border: #263449;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #0d1421;
+    border-bottom: 1px solid var(--border);
+    min-height: 70px;
+    padding: 12px 30px;
+}
+
+.navbar-brand {
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand:hover {
+    color: var(--blue);
+}
+
+.navbar .nav-link {
+    color: var(--muted);
+    margin: 0 8px;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--white);
+}
+
+.navbar .nav-link.active {
+    border-bottom: 2px solid var(--blue);
+}
+
+.navbar-toggler {
+    border-color: var(--border);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* User dropdown */
+.dropdown-menu {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.dropdown-item {
+    color: var(--white);
+}
+
+.dropdown-item:hover {
+    background-color: var(--surface-hover);
+    color: var(--blue);
+}
+
+/* Main page content */
+main {
+    padding: 35px 30px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-primary:hover {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+
+/* General reusable styles */
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.text-blue {
+    color: var(--blue) !important;
+}
+
+.text-green {
+    color: var(--green) !important;
+}
+
+.panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Flash messages */
+.alert {
+    border: none;
+    border-radius: 8px;
+}
+.panic {
+    display: block;
+    padding-top: 120px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 350px;
+}
+
+.panic-text {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+}
+
+.fill {
+    display: block;
+    padding-top: 120px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 350px;
+}
+.fill-text {
+    text-align: center;
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+}
+.provide {
+    display: block;
+    padding-top: 120px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 330px;
+}
+
+.provide-text {
+    text-align: center;
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+}
+.unf{
+    display: block;
+    padding-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 450px;
+}
+.unf-text{
+    text-align: left;
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-48%, -50%);
+    color: white;
+}
+
+.main-content {
+    padding-top: 120px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+
+.dashboard-card {
+    display: block;
+    text-decoration: none;
+    width: 100%;
+    background-color: #111827;
+    color: white;
+    border: 1px solid #1e3a8a;
+    border-radius: 12px;
+    min-height: 325px;
+    text-align: center;
+}
+
+.dashboard-card:hover {
+    background-color: #172554;
+    transform: translateY(-4px);
+}
+
+.dashboard-card .card-body {
+    padding: 120px;
+}
+
+.latest-forecast{
+    padding-top: 60px;
+}
+
+.datasets-card {
+    display: block;
+    width: 100%;
+    margin: 0;
+    margin-top: 30px;
+    text-decoration: none;
+    background-color: var(--surface);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: left;
+}
+
+.datasets-card .card-body {
+    padding: 20px;
+}
+
+.date-choice {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.date-choice .form-check-input {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.forecast-chart-container {
+    position: relative;
+    height: 500px;
+    width: 70%;
+}

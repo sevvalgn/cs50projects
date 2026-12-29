@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}
+    Panic
+{% endblock %}
+
+{% block main %}
+    <p style="color: red;">We couldn't determine the date format. Please provide the valid date format.</p>
+    <form action="/forecasts" method="post">
+        <label>YYYT-MM-DD</label>
+        <input class="form-check-input" type="radio" name="date_format" value="YYYY-MM-DD" id="date_format">
+        <label>DD/MM/YYYY</label>
+        <input class="form-check-input" type="radio" name="date_format" value="DD/MM/YYYY" id="date_format">
+        <label>MM/DD/YYYY</label>
+        <input class="form-check-input" type="radio" name="date_format" value="MM/DD/YYYY" id="date_format">
+        <label>DD-MM-YYYY</label>
+        <input class="form-check-input" type="radio" name="date_format" value="DD-MM-YYYY" id="date_format">
+        <label>MM-DD-YYYY</label>
+        <input class="form-check-input" type="radio" name="date_format" value="MM-DD-YYYY" id="date_format">
+        <label>DD.MM.YYYY</label>
+        <input class="form-check-input" type="radio" name="date_format" value="DD.MM.YYYY" id="date_format">
+        <label>YYYY/MM/DD</label>
+        <input class="form-check-input" type="radio" name="date_format" value="YYYY/MM/DD" id="date_format">
+        <label>Other</label>
+        <input type="text" name="date_format" id="date_format" class="form-control mx-auto w-auto">
+        <input type="hidden" name="dataset" value="{{ dataset }}">
+        <input type="hidden" name="date_column" value="{{ date_column }}">
+        <button class="btn btn-primary mt-3" name="action" type="submit" value="date_confirm">Confirm</button>
+    </form>
+
+
+{% endblock %}

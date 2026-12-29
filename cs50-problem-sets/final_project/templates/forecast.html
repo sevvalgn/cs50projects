@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+{% block title %}
+    Forecasts
+{% endblock %}
+
+{% block main %}
+    <form action="/forecasts" method="post">
+       <div class="row align-items-center g-3">
+
+    <div class="col-md-5">
+        <select name="dataset" class="form-select dataset-select" required>
+            <option value="">Select a dataset</option>
+            {% for file in files %}
+                <option value="{{ file['id'] }}">
+                    {{ file['filename'] }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-auto">
+        <button type="submit" class="btn btn-primary" name="action" value="load">
+            Load Dataset
+        </button>
+    </div>
+
+</div>
+    </form>
+    {% if dataset%}
+        <form action="/forecasts" method="post">
+            <h5 style="padding-top: 40px;" >Select your date column</h5>
+            <p></p>
+            {% for column in columns %}
+                <div class="form-check date-choice">
+                    <input class ="form-check-input" type="radio" name="columns" value="{{ column }}" id="column">
+                    <label class="form-check-label" for="{{ column }}">
+                        {{ column }}
+                    </label>
+                    <p></p>
+                </div>
+            {% endfor %}
+                <div class="form-check date-choice">
+                    <input class ="form-check-input" type="radio" name="columns" value="no-date" id="column">
+                    <label class="form-check-label" for="{{ column }}">
+                            My dataset has no date column
+                    </label>
+                    <p></p>
+                </div>
+                <input type="hidden" name="dataset" value="{{ dataset }}">
+            <button style="margin-left: 0px;" class="btn btn-primary mt-3" name="action" type="submit" value="continue">Continue</button>
+            </form>
+    {% endif %}
+    <div class="position-fixed bottom-0 end-0 m-4" style="width: 360px; height: 200px;">
+        <a href="/Forecast-Results" class="card dashboard-card" style="min-height: 0;">
+            <div class="card-body" style="padding: 60px;">
+                <h3>🕵📈</h3>
+                <h5>Click To Display results</h5>
+            </div>
+        </a>
+    </div>
+{% endblock %}

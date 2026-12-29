@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}
+    (◞ _◟)
+{% endblock %}
+
+{% block main %}
+<img alt="{{ top }}" class="unf" src="/static/images/unfortunately.jpeg" title="{{ top }}">
+    <div class="unf-text">
+        <h1>{{ top }}</h1>
+        <h2>{{ bottom }}</h2>
+        <div class="text-center">
+            <a class="btn btn-primary mx-auto" style="padding: 10px 20px; margin-top: 40px; height: 50p;" href="forcast.html">Click to generate forcast without date</a>
+        </div>
+    </div>
+{% endblock %}

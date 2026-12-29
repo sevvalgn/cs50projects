@@ -1,0 +1,141 @@
+{% extends "layout.html" %}
+{% block title %}
+    Forecast
+{% endblock %}
+
+{% block main %}
+    <form action="/forecasts" method="post">
+        <h5>Select th column(s) that you want to generate forecast</h5>
+        <p style="padding-top: 10px;"></p>
+        {% for column in columns %}
+            {% if column != date_column %}
+                <div class="form-check date-choice">
+                    <input class ="form-check-input" type="checkbox" name="columns" value="{{ column }}" id="column">
+                    <label class="form-check-label" for="{{ column }}">
+                        {{ column }}
+                    </label>
+                    <p></p>
+                </div>
+            {% endif %}
+        {% endfor %}
+        <hr>
+
+        {%if date_column == "no-date"%}
+                <h5>Which observations would you like to use for forcasting?</h5>
+                <p style="padding-top: 10px;"></p>
+                <input type="radio" class ="form-check-input" name="rows" value="all-rows" id="rows" required>
+                <label>All avaliable observations</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="10" id="rows">
+                <label>Last 10 observations</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="50" id="rows">
+                <label>Last 50 observations</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="100" id="rows">
+                <label>Last 100 observations</label>
+                <p></p>
+                <input type="radio" class="form-check-input" name="rows" value="custom" id="custom">
+                <label for="custom">Custom date range</label>
+                <p>
+                <label for="start_row">Starting row:</label>
+                <input type="number" name="start_row" id="start_row" min="1">
+                <p></p>
+                <label for="end_row">Ending row:</label>
+                <input type="number" name="end_row" id="end_row" min="1">
+                <hr>
+        {% else %}
+                <h5>Which historical period would you like to use for forcasting?</h5>
+                <p style="padding-top: 10px;"></p>
+                <input type="radio" class ="form-check-input" name="rows" value="all-data" id="rows" required>
+                <label>All avaliable data</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="3" id="rows">
+                <label>Last 3 months</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="6" id="rows">
+                <label>Last 6 months</label>
+                <p></p>
+                <input type="radio" class ="form-check-input" name="rows" value="12" id="rows">
+                <label>Last 12 months</label>
+                <p></p>
+                <input type="radio" class="form-check-input" name="rows" value="custom" id="custom">
+                <label for="custom">Custom date range</label>
+                <p></p>
+                <div class="mb-3">
+                    <label for="start_date">From:</label>
+                    <input type="date" name="start_date" id="start_date" min="1">
+                    <label for="end_date">To:</label>
+                    <input type="date" name="end_date" id="end_date" min="1">
+                </div>
+                <hr>
+        {% endif %}
+        {% if date_column != "no-date"%}
+                <h5>
+                    Select how many future periods you want to forecast.
+                    One period represents one interval in your historical data.
+                </h5>
+        {% else %}
+                <h5>
+                    Select how many future observations you want to forecast.
+                    Each period represents one new observation.
+                </h5>
+        {% endif %}
+
+        <h5 style="padding-top: 10px;">Forecast horizon</h5>
+
+        <div class="form-check">
+            <input type="radio" class ="form-check-input" name="horizon" value="3">
+            <label>3</label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class ="form-check-input" name="horizon" value="6">
+            <label>6</label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class ="form-check-input" name="horizon" value="12">
+            <label>12</label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class ="form-check-input" name="horizon" value="24">
+            <label>24</label>
+        </div>
+
+        <div class="form-check">
+            <input type="radio" class ="form-check-input" name="horizon" value="custom">
+            <label>Custom horizon</label>
+        </div>
+
+        <input type="number" class="mb-3" name="custom_horizon"
+            min="1" placeholder="Enter horizon number">
+        <hr>
+        <h5>Enter a name for your forecast graph</h5>
+        <input type="text" name="forecast_name" autocomplete="off" class="form-control mx-auto" placeholder="Name your Forecast Graph" required>
+        <hr>
+        <h5>Select a forecasting method</h5>
+        <select style="margin-top: 20px;" name="forcastingMethod" class="form-select dataset-select" required>
+                <option value=""> Select a forecasting method</option>
+                <option value="Moving Average">Moving Average</option>
+                <option value="Linear Regression">Linear Regression</option>
+                <option value="Exponential Smoothing">Exponential Smoothing</option>
+        </select>
+
+        <h5 style="padding-top: 20px;">Optional settings</h5>
+        <hr>
+        <p>Moving Average</p>
+        <input type="text" class="mb-3" name="movingWindow" id="calc" placeholder="Window size: default 3">
+        <p>Linear Regression</p>
+        <p class="mb-3" style="font-size: 15px;" id="calc">No additional input</p>
+        <p>Exponential Smoothing</p>
+       <input type="text" class="mb-3" name="alpha" id="calc" placeholder="Alpha (α): default 0.3">
+
+         <input type="hidden" name="dataset" value="{{ dataset }}">
+          <input type="hidden" name="date_column" value="{{ date_column }}">
+        <button name="action" value="generate" style="margin-top: 20px;" type="submit" class="btn btn-primary mx-auto d-block">Generate Forecast</button>
+    </form>
+{% endblock %}
+
+

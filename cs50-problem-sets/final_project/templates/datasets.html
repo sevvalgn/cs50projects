@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block title %}
+    Datasets
+{% endblock %}
+
+{% block main %}
+    <h1>Datasets</h1>
+    <p>Upload and manage your time-series data.</p>
+
+    <form action="/datasets" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label for="csvfile" class="form-label">
+                Choose a CSV file
+            </label>
+
+            <input
+                class="form-control"
+                type="file"
+                id="csvfile"
+                name="csvfile"
+                accept=".csv"
+                required
+            >
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Upload CSV
+        </button>
+
+    </form>
+
+    <p style="margin-top: 20px;">Your uploaded files will be available in your dataset library.</p>
+    <div class="row g-4 justify-content-start">
+        {% for file in files %}
+        <div class="col-md-3">
+            <a href="#" class="card datasets-card" data-bs-toggle="modal" data-bs-target="#fileModal{{ file.id }}">
+                <div class="card-body">
+                    <h3>📂</h3>
+                    <h5 class="card-title"> {{file["filename"]}} </h5>
+                    <p class="card-text">See your csv file by clicking</p>
+                </div>
+            </a>
+             <div class="text-center mt-2">
+                <form action="/datasets" method="post">
+                    <input type="hidden" value="{{ file['id'] }}" name="dataset_id">
+                    <button type="submit" class="btn btn-danger">
+                        Delete
+                    </button>
+                </form>
+            </div>
+            <div class="modal fade" id="fileModal{{ file.id }}" tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">{{ file["filename"] }}</h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                {{csvdata[file["id"]] | safe}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+        </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}

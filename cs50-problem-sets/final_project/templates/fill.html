@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}
+    Panic
+{% endblock %}
+
+{% block main %}
+<img alt="{{ top }}" class="fill" src="/static/images/fill.jpeg" title="{{ top }}">
+    <div class="fill-text" style="color: red;">
+        <h1>{{ top }}</h1>
+        <h2>{{ bottom }}</h2>
+    </div>
+{% endblock %}

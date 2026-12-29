@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+<h1 class="login-page" style="text-align: center; padding-top: 50px;">Register</h1>
+    <form action="/register" method="post" style="padding-top: 120px;">
+        <div class="mb-4">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="username" placeholder="Create Username" type="text" required>
+        </div>
+        <div class="mb-4">
+            <input class="form-control mx-auto w-auto" name="password" placeholder="Create Password" type="password" required>
+        </div>
+        <div class="mb-4">
+            <input class="form-control mx-auto w-auto" name="confirmation" placeholder="Verify your password" type="password" required>
+        </div>
+        <button class="btn btn-primary mx-auto d-block" type="submit">Register</button>
+    </form>
+{% endblock %}

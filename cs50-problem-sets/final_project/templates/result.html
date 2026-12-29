@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}Forecast Results{% endblock %}
+
+{% block main %}
+
+<h1>All Forecast Results</h1>
+
+<div class="row g-4">
+
+    {% for forecast in forecasts %}
+
+        <div class="col-md-6">
+
+            <div class="card mb-4">
+                <div class="card-body">
+
+                    <h4>{{ forecast["name"] }}</h4>
+
+                    <div class="forecast-chart-container" style="width: 600px; height: 400px;">
+                        <canvas id="forecastChart{{ forecast['id'] }}"></canvas>
+                    </div>
+
+                </div>
+            </div>
+                <form action="/Forecast-Results" method="post">
+                    <input type="hidden" value="{{ forecast['id'] }}" name="forecast_id">
+                    <button type="submit" class="btn btn-danger mx-auto d-block">
+                        Delete
+                    </button>
+                </form>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const forecasts = {{ forecasts | tojson }};
+
+        forecasts.forEach(forecast => {
+
+            new Chart(document.getElementById("forecastChart" + forecast.id), {
+                type: "line",
+                data: {
+                    labels: forecast.horizontal_dates,
+                    datasets: forecast.chart_dataset.map(chart => ({
+                        label: chart.label,
+                        data: chart.data,
+                        borderColor: "#3984e8",
+                        borderDash: chart.type === "forecast" ? [5, 5] : [],
+                        tension: 0.2
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+        });
+    </script>
+{% endblock %}

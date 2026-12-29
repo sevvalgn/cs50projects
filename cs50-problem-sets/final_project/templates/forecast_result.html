@@ -1,0 +1,84 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Forecast Results
+{% endblock %}
+
+{% block main %}
+
+    <h2>Forecast Result</h2>
+
+    <div class="forecast-chart-container">
+        <canvas id="forecastChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const dates = {{ dates | tojson }};
+        const chartData = {{ chart_dataset | tojson }};
+        const name = {{ name | tojson}}
+
+        // This array will contain all the chart lines
+        const datasets = [];
+
+        chartData.forEach((chart, index) => {
+
+            // Choose a color for each pair of lines
+            let color;
+
+            if (index < 2) {
+                color = "#3984e8";
+            } else if (index < 4) {
+                color = "#20a879";
+            } else if (index < 6) {
+                color = "#d69b36";
+            } else {
+                color = "#a66be0";
+            }
+
+            // Choose whether the line is solid or dashed
+            let dash;
+
+            if (chart.type === "forecast") {
+                dash = [5, 5];
+            } else {
+                dash = [];
+            }
+
+            // Add this line to the datasets array
+            datasets.push({
+                label: chart.label,
+                data: chart.data,
+                borderColor: color,
+                borderDash: dash,
+                tension: 0.2
+            });
+
+        });
+
+        // Create the chart
+        new Chart(document.getElementById("forecastChart"), {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: name,
+                        color: "white",
+                        font: {
+                            size: 20
+                        }
+            }
+            }
+        }});
+
+    </script>
+
+{% endblock %}
